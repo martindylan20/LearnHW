@@ -1,0 +1,343 @@
+.wifi-widget .widget-shell--two-col {
+  grid-template-columns: minmax(14rem, .34fr) minmax(0, 1fr);
+}
+
+.wifi-widget .widget-shell .panel {
+  padding: clamp(.85rem, 2vw, 1.4rem);
+}
+
+.wifi-steps {
+  list-style: none;
+  margin: .6rem 0 1rem;
+  padding: 0;
+}
+
+.wifi-steps button {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: .5rem .4rem;
+  text-align: left;
+  font: inherit;
+  color: var(--hw-secondary-black);
+  cursor: pointer;
+}
+
+.wifi-steps button:hover:not(:disabled),
+.wifi-steps button[aria-current] {
+  background: var(--hw-secondary-khaki-20);
+  color: var(--hw-red);
+}
+
+.wifi-steps button:disabled:not([aria-current]) {
+  opacity: .6;
+}
+
+.wifi-steps button:disabled {
+  cursor: default;
+}
+
+.wifi-steps__number {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.wifi-lesson {
+  display: grid;
+  gap: .8rem;
+}
+
+.wifi-lesson p:last-child {
+  margin-bottom: 0;
+}
+
+.wifi-stage {
+  display: grid;
+  gap: .7rem;
+  padding: clamp(.55rem, 2vw, 1rem);
+  border: 1px solid var(--hw-border);
+  background: var(--hw-secondary-khaki-20);
+}
+
+.wifi-devices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.wifi-device {
+  display: grid;
+  justify-items: center;
+  gap: .28rem;
+  min-width: 0;
+  min-height: 6.8rem;
+  align-content: center;
+  padding: .5rem .3rem;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--hw-border);
+  background: var(--hw-surface);
+  text-align: center;
+}
+
+.wifi-device > span,
+.wifi-cards li span {
+  font-size: .875rem;
+}
+
+.wifi-stage[data-network="true"] .wifi-device svg {
+  color: var(--hw-red);
+}
+
+.wifi-stage[data-network="true"] .wifi-device {
+  animation: wifi-reveal 440ms ease-out both;
+}
+
+.wifi-stage[data-network="true"] .wifi-device:last-child {
+  animation-delay: 90ms;
+}
+
+.wifi-secret {
+  display: block;
+  max-width: 30ch;
+  word-break: break-all;
+}
+
+.wifi-link {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-height: 2.1rem;
+  border-block: 1px dashed var(--hw-secondary-khaki);
+  font-size: .875rem;
+  text-align: center;
+}
+
+.wifi-message,
+.wifi-capture__cards > span {
+  background: var(--hw-gold);
+  color: var(--hw-black);
+  padding: .15rem .3rem;
+  font-weight: 700;
+}
+
+.wifi-message {
+  position: absolute;
+  z-index: 1;
+  animation: wifi-cross 590ms ease-in-out both;
+}
+
+.wifi-message--return {
+  animation-direction: reverse;
+}
+
+.wifi-observer {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: .5rem;
+}
+
+.wifi-observer > * {
+  flex: 0 1 13rem;
+}
+
+.wifi-capture {
+  display: grid;
+  align-content: center;
+  padding: .5rem;
+  border: 1px dashed var(--hw-secondary-khaki);
+  text-align: center;
+}
+
+.wifi-capture__cards {
+  display: flex;
+  justify-content: center;
+  gap: .2rem;
+  margin-top: .35rem;
+}
+
+.wifi-capture__cards > span {
+  border: 1px solid var(--hw-border);
+  min-width: 1.35rem;
+}
+
+.wifi-capture__cards--moving > span {
+  animation: wifi-copy 420ms ease-out both;
+}
+
+.wifi-capture__cards--moving > span:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.wifi-capture__cards--moving > span:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.wifi-capture__cards--moving > span:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.wifi-cards,
+.wifi-guesses {
+  display: grid;
+  gap: .35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wifi-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wifi-cards li {
+  display: grid;
+  gap: .2rem;
+  padding: .35rem;
+  border: 1px solid var(--hw-border);
+  background: var(--hw-surface);
+  overflow-wrap: anywhere;
+}
+
+.wifi-recap {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wifi-checker,
+.wifi-comparison {
+  display: grid;
+  gap: .6rem;
+  padding: .7rem;
+  border: 1px solid var(--hw-border);
+  background: var(--hw-surface);
+}
+
+.wifi-checker__head,
+.wifi-checker__candidate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .65rem;
+}
+
+.wifi-checker__candidate {
+  border-left: 3px solid var(--hw-red);
+  padding: .5rem;
+  background: var(--hw-secondary-khaki-20);
+}
+
+.wifi-guesses {
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+}
+
+.wifi-guesses li {
+  display: grid;
+  padding: .2rem .4rem;
+  overflow-wrap: anywhere;
+}
+
+.wifi-guesses li[data-current="true"] {
+  background: var(--hw-gold);
+  color: var(--hw-black);
+  font-weight: 700;
+}
+
+.wifi-comparison__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .5rem;
+}
+
+.wifi-widget .wifi-comparison .metrics-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+}
+
+.wifi-comparison .metric__value {
+  overflow-wrap: anywhere;
+}
+
+.wifi-widget summary {
+  cursor: pointer;
+  color: var(--hw-red);
+  font-weight: 600;
+}
+
+.wifi-widget details p {
+  margin-top: .4rem;
+}
+
+.wifi-wordlist {
+  columns: 2;
+  padding-left: 1.65rem;
+}
+
+.wifi-actions,
+.wifi-password {
+  display: grid;
+  gap: .55rem;
+}
+
+.wifi-password input {
+  width: min(100%, 25rem);
+}
+
+.wifi-actions__buttons,
+.wifi-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.wifi-enter {
+  animation: wifi-reveal 420ms ease-out both;
+}
+
+@keyframes wifi-reveal {
+  from { opacity: .4; transform: translateY(.4rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wifi-cross {
+  from { left: 0; transform: translateX(-50%); }
+  to { left: 100%; transform: translateX(-50%); }
+}
+
+@keyframes wifi-copy {
+  from { opacity: 0; transform: translateY(-5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .wifi-widget .widget-shell--two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wifi-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .wifi-cards:not(.wifi-recap) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wifi-message {
+    animation: wifi-reveal 420ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wifi-widget *,
+  .wifi-widget *::before,
+  .wifi-widget *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

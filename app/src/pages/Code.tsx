@@ -81,6 +81,14 @@ export default function Code() {
 
         <h2 className="h5 eyebrow" style={{ marginTop: '2rem' }}>Cryptography</h2>
         <div className="widgets-grid">
+          <Link className="widget-card" to="/code/wpa2-password-simulation">
+            <div className="title-row">
+              <h3>WPA2 Password Security Simulation</h3>
+            </div>
+            <p>Watch a fictional laptop join Wi-Fi, capture the simulated exchange, and see whether a wordlist contains the password you chose.</p>
+            <span className="button">Open</span>
+          </Link>
+
           <Link className="widget-card" to="/code/sha1-flow-explorer">
             <div className="title-row">
               <h3>SHA-1 Flow Explorer</h3>

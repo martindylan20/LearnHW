@@ -1,63 +1,71 @@
-# WPA2 Password Security Simulation — Working Plan
+# Wi-Fi Password Security Simulation
 
 ## Status
 
-Discussion draft. The audience and format are agreed; the exact interactions and visual treatment are still being refined. Implementation has not started.
+The Computer Science widget uses two scenes on the same page. Learners can replay the same fictional scenario in WPA2-Personal or WPA3-Personal mode.
 
 ## Core idea
 
-Create a short, guided interactive widget in the existing classroom site for people with little or no background in networking or cryptography. Students observe a **fictional WPA2-Personal network**, collect a **pre-generated, simulated connection exchange**, and run an **offline password-guessing simulation** against it. Each step has one button, a short explanation in everyday language, and an animation that shows what changed. The lesson should show why a weak, predictable passphrase can be found while a strong passphrase makes the same approach impractical.
+The module is for learners with little or no networking or cryptography background. The first scene shows one continuous connection animation. The learner turns packet capture on at an observer, then initiates authentication from the client. Frames travel between the client and access point while the observer overhears and records the exchange. The second scene shows a fictional WPA2 wordlist check and explains why a passive WPA3 capture does not provide the same offline check.
 
-The interface must not access a wireless adapter, scan nearby networks, capture real traffic, ingest uploaded captures, or attempt to connect to a network. All network names, devices, exchange data, and candidate passwords are supplied by the module.
+Use accurate technical terminology, defining each term in short, accessible explanations when it first appears. Use only fictional data and a model checker. The learner's passphrase remains in page memory and is cleared on reset or page close.
 
 ## Learning goals
 
-By the end, students should be able to:
+By the end, learners should be able to:
 
-1. Describe the roles of the access point, client, passphrase, and connection exchange in a WPA2-Personal example.
-2. Explain that observing an exchange enables *offline verification of guesses*; the passphrase is not simply visible in the exchange.
-3. Compare dictionary guesses with exhaustive search, and estimate how the candidate space and guess rate affect time to success.
-4. Explain why password length and unpredictability matter, and why a failed wordlist search only means the passphrase was absent from the tried candidates.
-5. Identify the authorization boundary: only test networks and data you own or have explicit permission to use.
+1. Describe the roles of the client, access point, and observer in a Wi-Fi connection.
+2. Explain that a WPA2 four-way handshake confirms shared key material and establishes session keys without transmitting the passphrase itself.
+3. Explain why a suitable passive WPA2-Personal capture supports offline guessing and why WPA3-Personal's SAE exchange is designed to resist it.
+4. Distinguish a wordlist attack from exhaustive search and explain why a miss only means the password was absent from that list.
+5. Explain how the size and predictability of the password search space affect guessing effort.
 
-## Proposed button-by-button flow
+## Scene 1 — Capture and authentication
 
-Keep the access point, client, and observer visible throughout. Only the current action button is prominent; completed steps stay available for replay. Each button triggers a brief animation, then reveals one or two sentences explaining it.
+Keep the client, access point, and observer visible together. Capture and authentication have separate controls.
 
-| Step and button | Animation | Plain-language point |
+| Action | Interaction and animation | Terminology and explanation |
 | --- | --- | --- |
-| 1. **Set a fictional password** | The learner types a password for the fictional router; it appears briefly at the router, then becomes hidden. | This is the secret the laptop knows. The widget should ask for an invented example, not a real password. |
-| 2. **Show the network** | A fictional router and laptop appear; an observer is shown nearby. | The observer does not know the router's password. |
-| 3. **Connect the laptop** | The laptop and router exchange a few labeled message cards. | They prove they share the same secret without displaying the password. Call this a *connection exchange* before introducing the term *handshake*. |
-| 4. **Capture the exchange** | Copies of the message cards move to the observer's capture tray. The password stays hidden. | The observer records the exchange, not the password. This is simulated scenario data. |
-| 5. **Try a guess** | One candidate password enters a local checker; the result appears as match or no match. | A guess can be checked against the recorded exchange without contacting the router again. |
-| 6. **Run the wordlist** | The built-in list scrolls through the local checker; an attempt counter updates. On a match, the animation stops at the matching word. Otherwise, it reaches the end and reports that the password was not in this list. | A wordlist tries its entries in order. It cannot find a password it never tries. The animation is sped up for teaching. |
-| 7. **Explore more guesses** | The learner can add a few common variations or inspect an illustrative larger search; the widget shows the enlarged candidate count and a labeled time estimate. | A broader search may cover more passwords but costs more time. No finite list guarantees success. |
-| 8. **Wrap up** | The network and capture cards fade into a three-part recap: observe, guess, verify. | Ask the learner to explain why recording the exchange was not the same as learning the password. |
+| Set the passphrase | The learner enters a masked fictional passphrase in the client controls. The simulation configures the access point with the same secret. | A **client** is a device joining Wi-Fi. A **passphrase** is the secret used to authenticate to a protected wireless network. |
+| Start capture | A toggle on the observer turns capture on or off. The observer's capture indicator visibly changes state. Capture starts off. | **Packet capture** records network messages for later analysis. **Passive eavesdropping** means listening to wireless traffic without joining the network or changing its messages. |
+| Start authentication | A button on the client starts the authentication and connection animation. | **Authentication** checks that the client has the required secret to join the protected network. |
+| Discover and authenticate | Show a beacon, then either WPA2 Open System authentication or WPA3 SAE commit and confirm frames. | A **beacon** announces the network name. **SAE** stands for Simultaneous Authentication of Equals, a password-authenticated exchange that establishes a shared starting key. |
+| Associate | Show the client requesting association and the AP accepting before protected key setup. | **Association** sets up the Wi-Fi link. |
+| WPA2 four-way handshake | Four numbered EAPOL-Key messages animate between client and AP. When capture is enabled, copies of the over-the-air packets travel to the observer's capture tray as they pass. When capture is off, the exchange still completes but no packets are recorded. | **EAPOL-Key** is the message type used for key setup. Message 1 sends the AP's random nonce, message 2 returns the client's nonce and an integrity check, message 3 confirms the AP's check and sends protected group-key data, and message 4 acknowledges completion. A **nonce** is a value used once. The passphrase is not sent in these packets. |
+| Finish and hand off | The client shows a successful connection. The capture tray shows the frames recorded while capture was enabled. The wordlist scene opens after the complete security exchange is recorded for this lesson. | A **capture** is a saved record of observed frames. An **offline** check runs on the observer's own device using the saved data. |
 
-The widget should let the learner go back, replay an animation, and reset the scenario. Each step should remain understandable without waiting for motion to finish.
+Capture changes apply as each frame starts. The client can complete its connection with capture off or partly on, and the learner can turn capture on and reconnect. The animation supports pause, replay, and a static transcript.
 
-## Design and technical approach
+## Scene 2 — Wordlist attack
 
-- Build as a React/TypeScript lesson or widget within the existing Vite app; use established navigation and visual patterns when implementation begins.
-- Use fixed or seeded fictional network and exchange visuals. The learner's invented password determines the local checker result. Keep it in browser memory only, clear it on reset or page close, and do not log, transmit, or persist it.
-- Make the built-in wordlist visible or inspectable before the run. Include familiar weak examples so some inputs can match naturally. Do not silently insert the learner's password into the list to force a successful crack.
-- Start with a conceptual animation of the WPA2 four-way handshake, using a small number of labeled message cards and optional detail for curious learners. Avoid showing the real protocol as a password sent over the air.
-- Use a simplified, clearly labeled model for the guess checker in the first version. The visible lesson is the relationship between a recorded exchange, offline guesses, and password strength, not cryptographic implementation details.
-- Keep search runs bounded so the page stays responsive. For large spaces, calculate and display estimates rather than iterating through candidates.
-- Define an accessible path with keyboard controls, readable status text, reduced-motion behavior, and an alternative to relying on color alone.
+Give the wordlist its own scene and animation. Carry forward the fictional capture and the same passphrase. Provide a replay in the other security mode so learners can hold the passphrase constant.
 
-## Feedback on the idea
+| Stage | Interaction and animation | Terminology and explanation |
+| --- | --- | --- |
+| Run the WPA2 wordlist | Candidate words move one by one through a simplified verifier linked visually to the captured handshake. Show the count and result of each check. | A **wordlist attack** checks likely passphrases from a prepared list. The demo's **verifier** models how captured handshake data can confirm or reject one guess. |
+| Show the outcome | Stop on a match or finish the list and state that no match was found. Do not insert the learner's password into the list automatically. | A miss means the passphrase was not in the candidates tried. It does not prove no other guess could work. |
+| Compare search size | Offer a small exhaustive search estimate using selectable character sets and password lengths. | **Brute force** means trying every candidate in a defined search space. Label the assumed rate and time estimate as illustrative. |
+| Compare with WPA3 | Show the saved SAE and EAPOL-Key frames and the same list with zero offline guesses checked. | SAE requires a new interaction for each guess under the intended protocol design. A mixed network can still negotiate WPA2. |
 
-The capture-then-guess sequence is a strong teaching hook because it separates two concepts students often conflate: obtaining evidence and finding a password. Letting students choose the fictional password gives the wordlist result a direct cause they control. The key teaching moment is that the list may run out without a match. The module should state its assumed guess rate and clearly label accelerated animations and estimates. Keep terms such as *handshake* and *brute force* subordinate to the visual explanation, and define them when first used.
+## Technical and interaction decisions
 
-## Questions to settle together
+- The normal sequence includes network discovery and 802.11 authentication and association before the EAPOL four-way handshake. WPA3 uses SAE authentication before association. The animation compresses the setup and shows a successful connection without retransmissions.
+- In WPA2-Personal, the passphrase and network SSID are used to derive the Pairwise Master Key (PMK). The PMK is not transmitted over the air. The handshake uses nonces and message integrity checks to derive and confirm session keys. Define **PMK** as the shared starting key and **session key** as the key used to protect a connection.
+- Handshake details vary by cipher suite and implementation. Keep packet labels conceptual unless exact fields are verified against the selected WPA2 profile.
+- A captured four-way handshake can support offline testing of candidate passphrases because a candidate can be used to derive key material and check the exchange's integrity data. The simplified checker must be labeled a model, not a real WPA2 crack.
+- The observer receives a copy of over-the-air packets. Show the client-to-access-point exchange separately from the observer's passive reception.
+- The wordlist checker is a simplified local model, not WPA2 cryptography. Say this plainly in the interface.
+- Keep animation controls keyboard accessible. Respect reduced-motion preferences and provide readable status text that conveys packet direction, capture state, guess progress, and outcome without relying on motion or color.
+- Keep all user-entered passphrases in component memory only. Do not log, transmit, or persist them. Clear on reset or page close.
 
-1. Should learners be offered a few suggested fictional passwords that demonstrate both a match and a miss, alongside the custom entry field?
-2. Should the final check be one unscored question, a short quiz, or simply a recap?
-3. Is the main emphasis password strength, the connection process, or both equally?
-4. Roughly how long should one playthrough take: about three minutes or closer to ten?
+## Feedback
 
-## Next step
+The capture toggle makes an important condition visible: the observer must already be listening when authentication occurs to record that exchange. Showing the same authentication sequence with capture on and off creates a direct comparison without adding a separate lecture. The wordlist scene then follows naturally from the captured packet record and clarifies that capture enables guessing rather than revealing the secret directly.
 
-Agree on the remaining questions. Then turn this flow into a screen-by-screen specification with exact copy, animations, and assessment criteria before implementation.
+## Technical references checked
+
+- NIST SP 800-97 explains IEEE 802.11i and WPA2, but NIST now marks it technologically outdated and points readers to IEEE 802.11. Use it as background, not as a current normative specification: [NIST SP 800-97](https://csrc.nist.gov/pubs/sp/800/97/final).
+- Hostap's supplicant state documentation places scanning and association before the WPA four-way handshake, and notes that WPA-PSK starts the handshake after association: [wpa_supplicant states](https://hostap.epitest.fi/wpa_supplicant/devel-0.4/defs_8h.html).
+- Hostap's supplicant implementation labels and processes the four EAPOL-Key messages: [wpa_supplicant WPA implementation](https://hostap.epitest.fi/wpa_supplicant/devel-0.4/wpa_8c-source.html).
+- A NIST Cryptographic Module Validation Program security policy summarizes the nonce exchange, PTK derivation, protected group-key delivery, and final acknowledgement: [CMVP security policy](https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp3419.pdf#page=16).
+- The WPA3 connection order follows the [Cisco WPA3 Deployment Guide](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wpa3-dg.pdf#page=20). The intended resistance to offline dictionary guessing follows [RFC 7664, section 1.2.2](https://www.rfc-editor.org/rfc/rfc7664.html#section-1.2.2).

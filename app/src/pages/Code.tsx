@@ -83,9 +83,9 @@ export default function Code() {
         <div className="widgets-grid">
           <Link className="widget-card" to="/code/wpa2-password-simulation">
             <div className="title-row">
-              <h3>WPA2 Password Security Simulation</h3>
+              <h3>Wi-Fi Password Security Simulation</h3>
             </div>
-            <p>Watch a fictional laptop join Wi-Fi, capture the simulated exchange, and see whether a wordlist contains the password you chose.</p>
+            <p>Capture a simulated Wi-Fi exchange and compare how WPA2 and WPA3 resist offline password guessing.</p>
             <span className="button">Open</span>
           </Link>
 

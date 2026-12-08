@@ -81,6 +81,7 @@ export default function Code() {
 
         <h2 className="h5 eyebrow" style={{ marginTop: '2rem' }}>Cryptography</h2>
         <div className="widgets-grid">
+<<<<<<< HEAD
           <Link className="widget-card" to="/code/wpa2-password-simulation">
             <div className="title-row">
               <h3>Wi-Fi Password Security Simulation</h3>
@@ -89,6 +90,8 @@ export default function Code() {
             <span className="button">Open</span>
           </Link>
 
+=======
+>>>>>>> parent of e413b95 (first version)
           <Link className="widget-card" to="/code/sha1-flow-explorer">
             <div className="title-row">
               <h3>SHA-1 Flow Explorer</h3>

@@ -41,7 +41,6 @@ const ExponentialExplorer = lazy(() => import('./widgets/math/exponential-explor
 const LogarithmicExplorer = lazy(() => import('./widgets/math/logarithmic-explorer/index.tsx'))
 const Sha1FlowExplorer = lazy(() => import('./pages/Sha1FlowExplorer.tsx'))
 const RsaCrackerExplorer = lazy(() => import('./pages/RsaCrackerExplorer.tsx'))
-const Wpa2PasswordSimulation = lazy(() => import('./widgets/code/wpa2-password-simulation/index.tsx'))
 const IndexTreeVisualizer = lazy(() => import('./pages/IndexTreeVisualizer.tsx'))
 const ObjectsStaticVisualizer = lazy(() => import('./pages/ObjectsStaticVisualizer.tsx'))
 const FileSystemTreeExplorer = lazy(() => import('./widgets/code/file-system-tree/index.tsx'))
@@ -148,7 +147,6 @@ export default function App() {
         <Route path="code/binary-explorer" element={lazyRoute(<BinaryExplorer />)} />
         <Route path="code/sha1-flow-explorer" element={lazyRoute(<Sha1FlowExplorer />)} />
         <Route path="code/rsa-cracker" element={lazyRoute(<RsaCrackerExplorer />)} />
-        <Route path="code/wpa2-password-simulation" element={lazyRoute(<Wpa2PasswordSimulation />)} />
         <Route path="code/index-tree" element={lazyRoute(<IndexTreeVisualizer />)} />
         <Route path="code/objects-static" element={lazyRoute(<ObjectsStaticVisualizer />)} />
         <Route path="code/file-system-tree" element={lazyRoute(<FileSystemTreeExplorer />)} />
